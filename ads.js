@@ -66,31 +66,31 @@
       googletag.defineSlot(adUnit, size, divId).addService(googletag.pubads());
     });
 
-    // Rewarded ad slot â€” no .then(), just store the slot directly
-    rewardedSlot = googletag.defineOutOfPageSlot(
-       window.AD_CONFIG.reward,
-      googletag.enums.OutOfPageFormat.REWARDED
-    );
+    // Rewarded ad slot - no .then(), just store the slot directly
+    // rewardedSlot = googletag.defineOutOfPageSlot(
+    //    window.AD_CONFIG.reward,
+    //   googletag.enums.OutOfPageFormat.REWARDED
+    // );
 
-    if (rewardedSlot) {
+    // if (rewardedSlot) {
     //   rewardedSlot.addService(googletag.pubads());
-    }
+    // }
 
     // Reward events
-    googletag.pubads().addEventListener("rewardedSlotReady", function (event) {
-      // Ad is ready â€” make it visible
-      event.makeRewardedVisible();
-    });
+    // googletag.pubads().addEventListener("rewardedSlotReady", function (event) {
+    //   // Ad is ready - make it visible
+    //   event.makeRewardedVisible();
+    // });
 
-    googletag.pubads().addEventListener("rewardedSlotGranted", function (event) {
-      console.log("Reward granted:", event.payload);
-      // ðŸ‘‰ Your reward logic here
-    });
+    // googletag.pubads().addEventListener("rewardedSlotGranted", function (event) {
+    //   console.log("Reward granted:", event.payload);
+    //   // Your reward logic here
+    // });
 
-    googletag.pubads().addEventListener("rewardedSlotClosed", function () {
-      console.log("Reward ad closed.");
-      // ðŸ‘‰ Optional close handling
-    });
+    // googletag.pubads().addEventListener("rewardedSlotClosed", function () {
+    //   console.log("Reward ad closed.");
+    //   // Optional close handling
+    // });
 
     googletag.pubads().enableSingleRequest();
     googletag.pubads().collapseEmptyDivs(true);
@@ -100,20 +100,15 @@
     adSlots.forEach(function ({ divId }) {
       googletag.display(divId);
     });
-    
-if (rewardedSlot) {
-  rewardedSlot.addService(googletag.pubads());
-}
-    // Show loader first, then display rewarded ad after 1s
-    showLoader();
-    setTimeout(function () {
-      hideLoader();
-      
-  if (rewardedSlot) {
-    googletag.pubads().refresh([rewardedSlot]); // 👈 correct trigger
-  }
 
-    }, 1000);
+    // Show loader first, then display rewarded ad after 1s
+    // showLoader();
+    // setTimeout(function () {
+    //   hideLoader();
+    //   if (rewardedSlot) {
+    //     googletag.display(rewardedSlot);
+    //   }
+    // }, 1000);
 
   });
 })();

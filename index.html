@@ -19,6 +19,7 @@
     content="Play and download the best free mobile games at {{DOMAIN_NAME}}! Enjoy action, racing, puzzle, cooking games, and more—fun for all ages and interests." />
 
   <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+  <script defer src="reward.js"></script>
   <script>
 
     window.googletag = window.googletag || { cmd: [] }
@@ -41,6 +42,14 @@
       if (interstitialSlot) {
         googletag.display(interstitialSlot)
       }
+         // const host = window.location.hostname;
+      //if (/^game\.Triviazonecom\.in$/.test(host)) {
+    //console.log("[Rewarded] Enabled for:", host);
+   // showRewardAdOnLoad();
+//} else {
+  //  console.log("[Rewarded] Disabled for:", host);
+//}
+
     })
 
     // ✅ Function to show interstitial and then call callback
@@ -544,7 +553,7 @@
 
     // Define slot
     var slot = googletag.defineSlot(
-      '/23330730517/nextlevlplay.in_d1',
+      '/23353868385/triviazonecom.in_d1',
       [[300, 250], [336, 280], 'fluid'],
       'div-gpt-ad-1'
     ).addService(googletag.pubads());
@@ -3108,10 +3117,10 @@
     <div class="line"></div>
     <div class="footer-content" style="max-width: 1030px">
     <div class="links">
-       <div class="link"><a href="./explore./explore/disclaimer.html">Disclaimer</a><a href="./explore./explore/aboutus.html">about Us</a><a
-                    href="./explore./explore/tos.html">Terms of Use</a><a href="./explore./explore/privacy.html">Privacy Policy</a></div>
+       <div class="link"><a href="./explore/disclaimer.html">Disclaimer</a><a href="./explore/aboutus.html">about Us</a><a
+                    href="./explore/tos.html">Terms of Use</a><a href="./explore/privacy.html">Privacy Policy</a></div>
         </div>
-      <p class="introduce">&copy; {{DOMAIN_NAME}}</p>
+      <p class="introduce">&copy; Triviazonecom</p>
     </div>
   </footer>
   <!-- <script src="../ads.js"></script> -->
@@ -3162,6 +3171,37 @@
     data-cf-beacon='{"version":"2024.11.0","token":"fff152d20a4c41109555c9c97abe9a90","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}'
     crossorigin="anonymous"></script>
   <script>
+  function showRewardAdOnLoad() {
+  googletag.cmd.push(() => {
+    if (!googletag.enums.OutOfPageFormat?.REWARDED) {
+      console.log('Rewarded not supported');
+      return;
+    }
+
+    const rewardedSlot = googletag
+      .defineOutOfPageSlot(
+        '/23353868385/triviazonecom.in_reward',
+        googletag.enums.OutOfPageFormat.REWARDED
+      )
+      .addService(googletag.pubads());
+
+    googletag.pubads().addEventListener('rewardedSlotReady', (e) => {
+      console.log('?? Auto Rewarded Ready');
+      e.makeRewardedVisible(); // ? page load par automatically show
+    });
+
+    googletag.pubads().addEventListener('rewardedSlotGranted', () => {
+      console.log('? Auto Reward Granted');
+      addCoinsToUser(100); // ?? apna coins API call yahan
+    });
+
+    googletag.pubads().addEventListener('rewardedSlotClosed', () => {
+      googletag.destroySlots([rewardedSlot]);
+    });
+
+    googletag.display(rewardedSlot);
+  });
+}
       (function () {
 
         const domain = location.hostname.replace("www.", "");

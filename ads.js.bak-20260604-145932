@@ -1,0 +1,71 @@
+(function () {
+  window.googletag = window.googletag || { cmd: [] };
+
+  const adSlots = [
+    { adUnit: window.AD_CONFIG.d1, divId: "myw_top_1", size: [[300, 250], [336, 280], "fluid"] },
+    { adUnit: window.AD_CONFIG.d2, divId: "myw_top_2", size: [[300, 250], [336, 280], "fluid"] },
+    { adUnit: window.AD_CONFIG.d3, divId: "myw_top_3", size: [[300, 250], [336, 280], "fluid"] },
+  ];
+
+  // let rewardedSlot = null;
+
+  googletag.cmd.push(function () {
+
+    // Regular display ads
+    adSlots.forEach(function ({ adUnit, divId, size }) {
+      googletag.defineSlot(adUnit, size, divId)
+        .addService(googletag.pubads());
+    });
+
+    /*
+    // Rewarded ad slot
+    rewardedSlot = googletag.defineOutOfPageSlot(
+      window.AD_CONFIG.reward,
+      googletag.enums.OutOfPageFormat.REWARDED
+    );
+
+    if (rewardedSlot) {
+      rewardedSlot.addService(googletag.pubads());
+    }
+
+    // Reward events
+    googletag.pubads().addEventListener("rewardedSlotReady", function (event) {
+      event.makeRewardedVisible();
+    });
+
+    googletag.pubads().addEventListener("rewardedSlotGranted", function (event) {
+      console.log("Reward granted:", event.payload);
+    });
+
+    googletag.pubads().addEventListener("rewardedSlotClosed", function () {
+      console.log("Reward ad closed.");
+    });
+    */
+
+    googletag.pubads().enableSingleRequest();
+    googletag.pubads().collapseEmptyDivs(true);
+    googletag.enableServices();
+
+    // Display regular ads
+    adSlots.forEach(function ({ divId }) {
+      googletag.display(divId);
+    });
+
+    /*
+    // Rewarded ad trigger
+    if (rewardedSlot) {
+      rewardedSlot.addService(googletag.pubads());
+    }
+
+    showLoader();
+
+    setTimeout(function () {
+      hideLoader();
+
+      if (rewardedSlot) {
+        googletag.pubads().refresh([rewardedSlot]);
+      }
+    }, 1000);
+    */
+  });
+})();

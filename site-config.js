@@ -1,12 +1,13 @@
+
 (async function () {
   const domain = location.hostname.replace("www.", "");
 
   const site = {
-        "d1": "/23330730517/nextlevlplay.in_d1",
-        "d2": "/23330730517/nextlevlplay.in_d2",
-        "d3": "/23330730517/nextlevlplay.in_d3",
-        "reward": "/23330730517/nextlevlplay.in_reward",
-        "inter": "/23330730517/nextlevlplay.in_inter",
+        "d1": "/23353868385/triviazonecom.in_d1",
+        "d2": "/23353868385/triviazonecom.in_d2",
+        "d3": "/23353868385/triviazonecom.in_d3",
+        "reward": "/23353868385/triviazonecom.in_reward",
+        "inter": "/23353868385/triviazonecom.in_inter",
         "gtag": "G-8QJCLLREYS",
         "conversion": "AW-17912215979/upnmCNrBq5kcEKq936xD",
         "gam": "AW-17912215979"
